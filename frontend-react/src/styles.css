@@ -1,0 +1,737 @@
+    :root {
+      --bg-page: #f7f3eb;
+      --bg-card: #ffffff;
+      --bg-soft: #f2ece0;
+      --brown-dark: #3b2314;
+      --brown-mid: #5c3a21;
+      --cream-badge: #f8e3a1;
+      --green-btn: #287a2e;
+      --green-hover: #1e5f23;
+      --blue-btn: #1565c0;
+      --blue-hover: #0d47a1;
+      --red-btn: #c62828;
+      --red-hover: #8e0000;
+      --gray-btn: #6c757d;
+      --border: #dfd6c7;
+      --text-main: #221811;
+      --text-muted: #665a50;
+      --shadow: 0 8px 24px rgba(59, 35, 20, 0.08);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= VISTA 1: LOGIN / REGISTRO ================= */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 460px;
+      padding: 36px 32px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .auth-title {
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .auth-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1.5px solid var(--brown-dark);
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--brown-dark);
+      color: #ffffff;
+    }
+
+    .tab-btn:not(.active) {
+      background: #ffffff;
+      color: var(--brown-dark);
+    }
+
+    .form-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #8c7b6b;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brown-dark);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-green {
+      background: var(--green-btn);
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      background: var(--green-hover);
+    }
+
+    .btn-blue {
+      background: var(--blue-btn);
+      color: #fff;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-red {
+      background: var(--red-btn);
+      color: #fff;
+    }
+
+    .btn-red:hover {
+      background: var(--red-hover);
+    }
+
+    .btn-gray {
+      background: var(--gray-btn);
+      color: #fff;
+    }
+
+    .btn-outline-blue {
+      background: #fff;
+      color: var(--blue-btn);
+      border: 1.5px solid var(--blue-btn);
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline-blue:hover {
+      background: #eef5fc;
+    }
+
+    .btn-outline-dark {
+      background: #fff;
+      color: var(--brown-dark);
+      border: 1.5px solid var(--brown-dark);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--bg-soft);
+    }
+
+    /* ================= NAVBAR SUPERIOR ================= */
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .shift-badge {
+      background: var(--cream-badge);
+      color: var(--brown-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      background: var(--bg-soft);
+      color: var(--brown-dark);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .nav-item.active {
+      background: var(--brown-dark);
+      color: #fff;
+    }
+
+    /* ================= CONTENEDOR PRINCIPAL ================= */
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px 44px;
+    }
+
+    /* ================= VISTA 2: INVENTARIO PRINCIPAL ================= */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border: 1.5px solid #8c7b6b;
+      border-radius: 8px;
+      min-width: 210px;
+      background: #fff;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--brown-dark);
+      background: #fff;
+      color: var(--brown-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--brown-dark);
+      color: #fff;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1.5px solid var(--blue-btn);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue-btn);
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--blue-btn);
+      color: #fff;
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-list.grid-mode {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .product-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(59, 35, 20, 0.04);
+    }
+
+    .product-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 210px;
+    }
+
+    .product-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .product-cat {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .low-stock {
+      color: var(--red-btn);
+      font-weight: 700;
+    }
+
+    .product-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      color: var(--green-btn);
+      font-size: 1rem;
+      min-width: 72px;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-minus {
+      background: var(--red-btn);
+    }
+
+    .step-plus {
+      background: var(--green-btn);
+    }
+
+    .stock-box {
+      text-align: center;
+      min-width: 64px;
+    }
+
+    .stock-num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .stock-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .bottom-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= VISTA 3: AGREGAR / EDITAR PRODUCTO ================= */
+    .form-card {
+      background: #fff;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .image-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .upload-box {
+      width: 96px;
+      height: 76px;
+      border: 2px dashed var(--blue-btn);
+      border-radius: 10px;
+      background: #f4f9ff;
+      color: var(--blue-btn);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-card {
+      width: 78px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--bg-soft);
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding-bottom: 4px;
+    }
+
+    .preset-card.selected {
+      border-color: var(--brown-dark);
+    }
+
+    .preset-emoji {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= VISTA 4: HISTORIAL DEVOLUCIONES Y DONACIONES ================= */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .table-card {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+    }
+
+    thead th {
+      background: var(--brown-dark);
+      color: #fff;
+      text-align: left;
+      padding: 13px 16px;
+      font-size: 0.88rem;
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #eee6d8;
+      font-size: 0.92rem;
+    }
+
+    .sold-input {
+      width: 78px;
+      padding: 6px 8px;
+      border: 1.5px solid #8c7b6b;
+      border-radius: 6px;
+      font-weight: 700;
+      text-align: center;
+      background: #fffdf9;
+    }
+
+    .sold-input:focus {
+      outline: none;
+      border-color: var(--green-btn);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-donacion {
+      background: #e8f5e9;
+      color: var(--green-btn);
+      border: 1px solid var(--green-btn);
+    }
+
+    .badge-devolucion {
+      background: #e3f2fd;
+      color: var(--blue-btn);
+      border: 1px solid var(--blue-btn);
+    }
+
+    /* ================= VISTA 5: MODAL NUEVA INCIDENCIA ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 17, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      padding: 26px;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .radio-pill {
+      flex: 1;
+      border: 1.5px solid var(--brown-dark);
+      border-radius: 999px;
+      padding: 8px 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .radio-pill.active-blue {
+      background: var(--blue-btn);
+      color: #fff;
+      border-color: var(--blue-btn);
+    }
+
+    .radio-pill.active-green {
+      background: var(--green-btn);
+      color: #fff;
+      border-color: var(--green-btn);
+    }
+
+    /* ================= VISTA 6: RESUMEN DE CIERRE ================= */
+    .meta-strip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .meta-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .total-money {
+      color: var(--green-btn);
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--brown-dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2, .meta-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid-2, .meta-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .navbar, .bottom-actions, .toast {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+    }
