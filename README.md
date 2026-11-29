@@ -53,3 +53,11 @@ Abre la URL local que muestre Vite en el navegador (por lo general `http://local
 3. **Guardar inventario inicial:** Pulsa **Guardar Inventario Inicial** para fijar la base del turno y sincronizar los productos con la base de datos.
 4. **Registrar incidencias:** Si hay devoluciones o donaciones durante el turno, ve a **Devoluciones y Donaciones** y pulsa **+ Registrar Nueva Incidencia**.
 5. **Cerrar turno y sacar PDF:** Entra a **Resumen de Cierre**, digita las unidades **Vendidas** de cada producto y pulsa **Imprimir / Guardar PDF** para registrar el cierre y generar el reporte.
+
+
+
+### Volver a levantar el proyecto después de detenerlo (`Ctrl + C`)
+Si ya instalaste dependencias antes (`npm install`), no necesitas volver a instalarlas cada vez:
+1. En la terminal de `backend`, ejecuta `node server.js`.
+2. En la terminal de `frontend-react`, ejecuta `npm run dev`.
+3. Abre nuevamente la URL de Vite en el navegador.
