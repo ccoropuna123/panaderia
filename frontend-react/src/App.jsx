@@ -31,18 +31,15 @@ function createZeroProducts() {
 
 export default function App() {
   const initialSaved = loadLocalState();
-
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [authTab, setAuthTab] = useState("login");
-  const [loginEmail, setLoginEmail] = useState("margarita@lalucha.pe");
-  const [loginPassword, setLoginPassword] = useState("123456");
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
   const [showLoginPass, setShowLoginPass] = useState(false);
-
   const [regName, setRegName] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regRole, setRegRole] = useState("Vendedora");
   const [regPassword, setRegPassword] = useState("");
-
   const [currentUser, setCurrentUser] = useState(
     initialSaved?.currentUser || "Margarita (Vendedora)"
   );
@@ -50,19 +47,16 @@ export default function App() {
     initialSaved?.currentShift || "Turno Mañana"
   );
   const [view, setView] = useState("inventario");
-
   const [products, setProducts] = useState(() =>
     Array.isArray(initialSaved?.products) ? initialSaved.products : createZeroProducts()
   );
   const [incidents, setIncidents] = useState(() =>
     Array.isArray(initialSaved?.incidents) ? initialSaved.incidents : []
   );
-
   // Filtros y vista de inventario
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Todos");
   const [viewMode, setViewMode] = useState("list");
-
   // Formulario agregar / editar producto
   const [editingId, setEditingId] = useState(null);
   const [prodName, setProdName] = useState("");
@@ -71,14 +65,12 @@ export default function App() {
   const [prodStock, setProdStock] = useState(0);
   const [selectedEmoji, setSelectedEmoji] = useState("🥖");
   const [customImageData, setCustomImageData] = useState(null);
-
   // Modal de incidencia
   const [showIncModal, setShowIncModal] = useState(false);
   const [incProduct, setIncProduct] = useState("Café Americano");
   const [incQty, setIncQty] = useState(1);
   const [incType, setIncType] = useState("Devolución");
   const [incDesc, setIncDesc] = useState("");
-
   // Guía paso a paso del botón ?
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [helpStep, setHelpStep] = useState(0);
@@ -128,24 +120,20 @@ export default function App() {
   async function handleLogin(e) {
     e.preventDefault();
     const email = loginEmail.trim();
-
     try {
-  const res = await fetch("https://panaderia-r08s.onrender.com/api/auth/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email,
-      password: loginPassword,
-    }),
-  });
-
+      const res = await fetch("https://panaderia-r08s.onrender.com/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          password: loginPassword,
+        }),
+      });
       const data = await res.json();
-
       if (!res.ok) {
         showToast(data.error || "No se pudo iniciar sesión.");
         return;
       }
-
       const usuarioFormateado = `${data.usuario.nombre} (${data.usuario.rol})`;
       setCurrentUser(usuarioFormateado);
       setIsLoggedIn(true);
@@ -161,7 +149,6 @@ export default function App() {
     const name = regName.trim() || "Margarita";
     const email = regEmail.trim().toLowerCase();
     const role = regRole;
-
     try {
       const res = await fetch("https://panaderia-r08s.onrender.com/api/usuarios", {
         method: "POST",
@@ -173,14 +160,11 @@ export default function App() {
           password: regPassword,
         }),
       });
-
       const data = await res.json();
-
       if (!res.ok) {
         showToast(data.error || "No se pudo registrar el usuario.");
         return;
       }
-
       setLoginEmail(email);
       setLoginPassword("");
       setRegName("");
@@ -198,8 +182,20 @@ export default function App() {
     setCurrentUser("");
     setLoginEmail("");
     setLoginPassword("");
+    setRegName("");
+    setRegEmail("");
+    setRegPassword("");
     setAuthTab("login");
-    setView("login"); // solo si usas el estado `view`
+    setView("inventario");
+  }
+
+  function switchAuthTab(nextTab) {
+    setAuthTab(nextTab);
+    setLoginEmail("");
+    setLoginPassword("");
+    setRegName("");
+    setRegEmail("");
+    setRegPassword("");
   }
 
   function cycleShift() {
@@ -296,7 +292,6 @@ export default function App() {
     const name = prodName.trim();
     const price = parseFloat(prodPrice) || 0;
     const stock = Math.max(0, parseInt(prodStock, 10) || 0);
-
     if (editingId !== null) {
       setProducts((prev) =>
         prev.map((p) => {
@@ -367,7 +362,6 @@ export default function App() {
     const stamp = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(
       now.getHours()
     )}:${pad(now.getMinutes())}`;
-
     const nuevaInc = { date: stamp, product: incProduct, type: incType, qty, desc };
     setIncidents((prev) => [nuevaInc, ...prev]);
     setProducts((prev) =>
@@ -393,14 +387,12 @@ export default function App() {
     const totalIn = initStock + added;
     const incQty = prod.incidentQty || 0;
     const maxSellable = Math.max(0, totalIn - incQty);
-
     let soldQty = parseInt(rawValue, 10);
     if (isNaN(soldQty) || soldQty < 0) soldQty = 0;
     if (soldQty > maxSellable) {
       soldQty = maxSellable;
       showToast(`Máximo vendible para ${prod.name}: ${maxSellable} und.`);
     }
-
     setProducts((prev) =>
       prev.map((p) => {
         if (p.id !== id) return p;
@@ -456,36 +448,36 @@ export default function App() {
           <div className="auth-card">
             <h1 className="auth-title">Panadería La Lucha</h1>
             <p className="auth-subtitle">Control de inventario y cierre de turno</p>
-
             <div className="auth-tabs">
               <button
                 type="button"
                 className={`tab-btn ${authTab === "login" ? "active" : ""}`}
-                onClick={() => setAuthTab("login")}
+                onClick={() => switchAuthTab("login")}
               >
                 Iniciar Sesión
               </button>
               <button
                 type="button"
                 className={`tab-btn ${authTab === "register" ? "active" : ""}`}
-                onClick={() => setAuthTab("register")}
+                onClick={() => switchAuthTab("register")}
               >
                 Registrar Usuario
               </button>
             </div>
-
             {authTab === "login" ? (
-              <form onSubmit={handleLogin}>
+              <form onSubmit={handleLogin} autoComplete="off">
                 <h2 className="form-heading">Ingresa a tu cuenta</h2>
                 <div className="form-group">
                   <label htmlFor="login-email">Correo electrónico</label>
                   <input
                     id="login-email"
+                    name="login_email"
                     type="email"
                     className="form-control"
                     placeholder="Ej. nombre@correo.com"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
+                    autoComplete="username"
                     required
                   />
                 </div>
@@ -493,11 +485,13 @@ export default function App() {
                   <label htmlFor="login-password">Contraseña</label>
                   <input
                     id="login-password"
+                    name="login_password"
                     type={showLoginPass ? "text" : "password"}
                     className="form-control"
                     placeholder="Escribe tu contraseña"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
+                    autoComplete="current-password"
                     required
                   />
                 </div>
@@ -514,17 +508,19 @@ export default function App() {
                 </button>
               </form>
             ) : (
-              <form onSubmit={handleRegister}>
+              <form onSubmit={handleRegister} autoComplete="off">
                 <h2 className="form-heading">Crear cuenta de personal</h2>
                 <div className="form-group">
                   <label htmlFor="reg-name">Nombre completo</label>
                   <input
                     id="reg-name"
+                    name="reg_full_name"
                     type="text"
                     className="form-control"
                     placeholder="Ej. Margarita"
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
+                    autoComplete="name"
                     required
                   />
                 </div>
@@ -532,11 +528,13 @@ export default function App() {
                   <label htmlFor="reg-email">Correo electrónico</label>
                   <input
                     id="reg-email"
+                    name="reg_email_addr"
                     type="email"
                     className="form-control"
                     placeholder="Ej. margarita@lalucha.pe"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
+                    autoComplete="email"
                     required
                   />
                 </div>
@@ -556,11 +554,13 @@ export default function App() {
                   <label htmlFor="reg-password">Contraseña</label>
                   <input
                     id="reg-password"
+                    name="reg_new_pass"
                     type="password"
                     className="form-control"
                     placeholder="Crea una contraseña"
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
+                    autoComplete="new-password"
                     required
                   />
                 </div>
@@ -611,7 +611,6 @@ export default function App() {
               </button>
             </nav>
           </header>
-
           <main className="container">
             {view === "inventario" && (
               <section>
@@ -679,7 +678,6 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-
                 <div className={`product-list ${viewMode === "grid" ? "grid-mode" : ""}`}>
                   {!filteredProducts.length ? (
                     <div className="product-row">
@@ -746,7 +744,6 @@ export default function App() {
                     })
                   )}
                 </div>
-
                 <div className="bottom-actions">
                   <button
                     type="button"
@@ -772,7 +769,6 @@ export default function App() {
                 </div>
               </section>
             )}
-
             {view === "producto" && (
               <section>
                 <div className="form-card">
@@ -810,7 +806,6 @@ export default function App() {
                         </select>
                       </div>
                     </div>
-
                     <div className="grid-2">
                       <div className="form-group">
                         <label htmlFor="prod-price">Precio Unitario (S/.)</label>
@@ -862,7 +857,6 @@ export default function App() {
                         </div>
                       </div>
                     </div>
-
                     <div className="form-group">
                       <label>Imagen del Producto (Opcional)</label>
                       <div className="image-picker-row">
@@ -877,7 +871,6 @@ export default function App() {
                             onChange={handleCustomImage}
                           />
                         </label>
-
                         {[
                           { emoji: "🥖", label: "Pan" },
                           { emoji: "🥐", label: "Empanada" },
@@ -899,7 +892,6 @@ export default function App() {
                         })}
                       </div>
                     </div>
-
                     <div className="form-actions">
                       {editingId !== null && (
                         <button
@@ -927,7 +919,6 @@ export default function App() {
                 </div>
               </section>
             )}
-
             {view === "historial" && (
               <section>
                 <div className="section-header">
@@ -953,7 +944,6 @@ export default function App() {
                     + Registrar Nueva Incidencia
                   </button>
                 </div>
-
                 <div className="table-card">
                   <table>
                     <thead>
@@ -1002,7 +992,6 @@ export default function App() {
                 </div>
               </section>
             )}
-
             {view === "cierre" && (
               <section>
                 <div className="section-header">
@@ -1021,7 +1010,6 @@ export default function App() {
                     </p>
                   </div>
                 </div>
-
                 <div className="meta-strip">
                   <div>
                     <div className="meta-label">Usuario responsable</div>
@@ -1042,7 +1030,6 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-
                 <div className="table-card">
                   <table>
                     <thead>
@@ -1087,7 +1074,6 @@ export default function App() {
                     </tbody>
                   </table>
                 </div>
-
                 <div className="bottom-actions">
                   <button
                     type="button"
@@ -1118,7 +1104,6 @@ export default function App() {
           </main>
         </div>
       )}
-
       {showIncModal && (
         <div className="modal-backdrop">
           <div className="modal-card">
@@ -1145,7 +1130,6 @@ export default function App() {
                   ))}
                 </select>
               </div>
-
               <div className="grid-2">
                 <div className="form-group">
                   <label>Cantidad</label>
@@ -1179,7 +1163,6 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-
                 <div className="form-group">
                   <label>Tipo de incidencia</label>
                   <div className="radio-group">
@@ -1204,7 +1187,6 @@ export default function App() {
                   </div>
                 </div>
               </div>
-
               <div className="form-group">
                 <label htmlFor="inc-desc">Breve descripción</label>
                 <input
@@ -1217,7 +1199,6 @@ export default function App() {
                   required
                 />
               </div>
-
               <div
                 style={{
                   display: "flex",
@@ -1241,7 +1222,6 @@ export default function App() {
           </div>
         </div>
       )}
-
       {showHelpModal && (
         <div className="modal-backdrop">
           <div className="modal-card">
@@ -1270,7 +1250,6 @@ export default function App() {
                 ✕
               </button>
             </div>
-
             <h2
               className="form-heading"
               style={{ fontSize: "1.25rem", marginBottom: "10px" }}
@@ -1292,7 +1271,6 @@ export default function App() {
             >
               💡 {helpSteps[helpStep].tip}
             </p>
-
             <div
               style={{
                 display: "flex",
@@ -1308,7 +1286,6 @@ export default function App() {
               >
                 Anterior
               </button>
-
               {helpStep < helpSteps.length - 1 ? (
                 <button
                   type="button"
@@ -1332,7 +1309,6 @@ export default function App() {
           </div>
         </div>
       )}
-
       {toastMsg && <div className="toast">{toastMsg}</div>}
     </>
   );
