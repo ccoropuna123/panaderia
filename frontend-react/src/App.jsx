@@ -296,15 +296,15 @@ export default function App() {
       setProducts((prev) =>
         prev.map((p) => {
           if (p.id !== editingId) return p;
-          const addedExtra =
-            stock > p.stock ? (p.addedStock || 0) + (stock - p.stock) : p.addedStock || 0;
+          const diff = stock - (p.stock || 0);
+          const nextAdded = Math.max(0, (p.addedStock || 0) + diff);
           return {
             ...p,
             name,
             category: prodCategory,
             price,
             stock,
-            addedStock: addedExtra,
+            addedStock: nextAdded,
             icon: selectedEmoji,
             customImg: customImageData,
           };
