@@ -449,13 +449,7 @@ export default function App() {
             <h1 className="auth-title">Panadería La Lucha</h1>
             <p className="auth-subtitle">Control de inventario y cierre de turno</p>
             <div className="auth-tabs">
-              <button
-                type="button"
-                className={`tab-btn ${authTab === "login" ? "active" : ""}`}
-                onClick={() => switchAuthTab("login")}
-              >
-                Iniciar Sesión
-              </button>
+              
             </div>
             {authTab === "login" ? (
               <form onSubmit={handleLogin} autoComplete="off">
