@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api";
+const API_URL = import.meta.env.VITE_API_URL || "https://panaderia-r08s.onrender.com/api";
 const STORAGE_KEY = "panaderia_la_lucha_react_v1";
 
 export function saveLocalState(state) {
