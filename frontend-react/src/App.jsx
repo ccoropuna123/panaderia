@@ -195,6 +195,11 @@ export default function App() {
 
   function logout() {
     setIsLoggedIn(false);
+    setCurrentUser("");
+    setLoginEmail("");
+    setLoginPassword("");
+    setAuthTab("login");
+    setView("login"); // solo si usas el estado `view`
   }
 
   function cycleShift() {
