@@ -456,13 +456,6 @@ export default function App() {
               >
                 Iniciar Sesión
               </button>
-              <button
-                type="button"
-                className={`tab-btn ${authTab === "register" ? "active" : ""}`}
-                onClick={() => switchAuthTab("register")}
-              >
-                Registrar Usuario
-              </button>
             </div>
             {authTab === "login" ? (
               <form onSubmit={handleLogin} autoComplete="off">
