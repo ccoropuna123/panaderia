@@ -130,14 +130,14 @@ export default function App() {
     const email = loginEmail.trim();
 
     try {
-      const res = await fetch("http://localhost:3000/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          password: loginPassword,
-        }),
-      });
+  const res = await fetch("https://panaderia-r08s.onrender.com/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email,
+      password: loginPassword,
+    }),
+  });
 
       const data = await res.json();
 
@@ -152,7 +152,7 @@ export default function App() {
       setView("inventario");
       showToast(`Bienvenido/a, ${data.usuario.nombre}`);
     } catch (err) {
-      showToast("No se pudo conectar con http://localhost:3000.");
+      showToast("No se pudo conectar con https://panaderia-r08s.onrender.com.");
     }
   }
 
@@ -163,7 +163,7 @@ export default function App() {
     const role = regRole;
 
     try {
-      const res = await fetch("http://localhost:3000/api/usuarios", {
+      const res = await fetch("https://panaderia-r08s.onrender.com/api/usuarios", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -189,7 +189,7 @@ export default function App() {
       setAuthTab("login");
       showToast("Usuario registrado. Ahora inicia sesión.");
     } catch (err) {
-      showToast("No se pudo conectar con http://localhost:3000.");
+      showToast("No se pudo conectar con https://panaderia-r08s.onrender.com.");
     }
   }
 
