@@ -547,7 +547,6 @@ export default function App() {
                     onChange={(e) => setRegRole(e.target.value)}
                   >
                     <option value="Vendedora">Vendedora</option>
-                    <option value="Administrador">Administrador</option>
                   </select>
                 </div>
                 <div className="form-group">
