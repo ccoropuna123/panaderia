@@ -758,13 +758,6 @@ export default function App() {
                   >
                     Ir al Resumen de Cierre
                   </button>
-                  <button
-                    type="button"
-                    className="btn-outline-dark"
-                    onClick={resetDemoData}
-                  >
-                    Reiniciar demo
-                  </button>
                 </div>
               </section>
             )}
